@@ -74,7 +74,7 @@ Acesse: `http://localhost:3000`
 
 ## Configurações (interface)
 
-Em **Manutenção → Configurações** é possível ajustar o intervalo de auto-save (2–300 segundos) e o modelo do Chat (`gemini-3.8-flash`, padrão; `gemini-3.5-flash-lite`; `gemini-3.1-pro-preview`). Os valores ficam na tabela `settings` do SQLite — não são variáveis de ambiente.
+Em **Manutenção → Configurações** é possível ajustar o intervalo de auto-save (2–300 segundos) e o modelo do Chat (`gemini-3.8-flash`, padrão; `gemini-3.5-flash-lite`; e a geração Gemini 4: `gemini-4-hydrogen`, `gemini-4-argon`, `gemini-4-neon`, `gemini-4-carbon`). Os valores ficam na tabela `settings` do SQLite — não são variáveis de ambiente.
 
 ## Desenvolvimento
 

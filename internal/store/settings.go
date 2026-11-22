@@ -14,7 +14,14 @@ const (
 )
 
 // ChatModels is the allowlist of Gemini models the Chat may use; first = default.
-var ChatModels = []string{"gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-pro-preview"}
+var ChatModels = []string{
+	"gemini-3.8-flash",
+	"gemini-3.5-flash-lite",
+	"gemini-4-hydrogen",
+	"gemini-4-argon",
+	"gemini-4-neon",
+	"gemini-4-carbon",
+}
 
 const (
 	DefaultAutosaveIntervalSeconds = 5

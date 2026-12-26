@@ -29,8 +29,6 @@ CREATE TABLE IF NOT EXISTS participante (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   nome TEXT NOT NULL UNIQUE,
   instituicao TEXT,
-  lotacao TEXT,
-  cargo TEXT,
   email TEXT,
   ativo INTEGER NOT NULL DEFAULT 1,
   ativo_manual INTEGER NOT NULL DEFAULT 1,

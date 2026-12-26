@@ -50,8 +50,6 @@ func (s *Server) handleCreateParticipant() http.HandlerFunc {
 	type request struct {
 		Nome        string  `json:"nome"`
 		Instituicao *string `json:"instituicao"`
-		Lotacao     *string `json:"lotacao"`
-		Cargo       *string `json:"cargo"`
 		Email       *string `json:"email"`
 		Ativo       *bool   `json:"ativo"`
 		Notas       *string `json:"notas"`
@@ -70,7 +68,7 @@ func (s *Server) handleCreateParticipant() http.HandlerFunc {
 		if req.Ativo != nil {
 			ativo = *req.Ativo
 		}
-		p, err := store.CreateParticipant(s.db, req.Nome, req.Instituicao, req.Lotacao, req.Cargo, req.Email, req.Notas, ativo)
+		p, err := store.CreateParticipant(s.db, req.Nome, req.Instituicao, req.Email, req.Notas, ativo)
 		if handleStoreErr(w, err) {
 			return
 		}
@@ -82,8 +80,6 @@ func (s *Server) handleUpdateParticipant() http.HandlerFunc {
 	type request struct {
 		Nome        string  `json:"nome"`
 		Instituicao *string `json:"instituicao"`
-		Lotacao     *string `json:"lotacao"`
-		Cargo       *string `json:"cargo"`
 		Email       *string `json:"email"`
 		Ativo       *bool   `json:"ativo"`
 		Notas       *string `json:"notas"`
@@ -106,7 +102,7 @@ func (s *Server) handleUpdateParticipant() http.HandlerFunc {
 		if req.Ativo != nil {
 			ativo = *req.Ativo
 		}
-		p, err := store.UpdateParticipant(s.db, id, req.Nome, req.Instituicao, req.Lotacao, req.Cargo, req.Email, req.Notas, ativo)
+		p, err := store.UpdateParticipant(s.db, id, req.Nome, req.Instituicao, req.Email, req.Notas, ativo)
 		if handleStoreErr(w, err) {
 			return
 		}

@@ -88,6 +88,12 @@ func Open(dbPath string) (*sql.DB, error) {
 		return nil, fmt.Errorf("store.Open commit: %w", err)
 	}
 
+	// Schema migration: lotacao and cargo were removed from participante.
+	if err := dropParticipantColumns(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("store.Open: %w", err)
+	}
+
 	// Data migration: convert Quill Delta JSON notes to HTML for TipTap
 	// compatibility. Idempotent — already-HTML values are not re-converted.
 	if err := backfillDeltaToHTML(db); err != nil {
@@ -104,6 +110,30 @@ func Open(dbPath string) (*sql.DB, error) {
 	}
 
 	return db, nil
+}
+
+// dropParticipantColumns removes the discontinued lotacao and cargo columns.
+// It runs on every Open so that restoring an older backup also converges to the
+// current schema. The removed values are only recoverable from a prior backup.
+func dropParticipantColumns(db *sql.DB) error {
+	return WithTx(db, func(tx *sql.Tx) error {
+		for _, col := range []string{"lotacao", "cargo"} {
+			var n int
+			if err := tx.QueryRow(
+				`SELECT COUNT(*) FROM pragma_table_info('participante') WHERE name = ?`, col,
+			).Scan(&n); err != nil {
+				return fmt.Errorf("dropParticipantColumns check %s: %w", col, err)
+			}
+			if n == 0 {
+				continue
+			}
+			if _, err := tx.Exec("ALTER TABLE participante DROP COLUMN " + col); err != nil {
+				return fmt.Errorf("dropParticipantColumns %s: %w", col, err)
+			}
+			log.Printf("store: dropped column participante.%s", col)
+		}
+		return nil
+	})
 }
 
 // backfillDeltaToHTML converts any remaining Quill Delta notes to sanitized

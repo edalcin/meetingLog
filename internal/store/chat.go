@@ -119,7 +119,7 @@ func writeNotas(b *strings.Builder, html string) {
 }
 
 func writeParticipantes(db *sql.DB, b *strings.Builder) error {
-	rows, err := db.Query(`SELECT nome, ativo, COALESCE(instituicao, ''), COALESCE(lotacao, ''), COALESCE(cargo, ''), COALESCE(email, ''), COALESCE(notas, '')
+	rows, err := db.Query(`SELECT nome, ativo, COALESCE(instituicao, ''), COALESCE(email, ''), COALESCE(notas, '')
 		FROM participante ORDER BY nome`)
 	if err != nil {
 		return fmt.Errorf("BuildAcervo participantes: %w", err)
@@ -127,13 +127,13 @@ func writeParticipantes(db *sql.DB, b *strings.Builder) error {
 	defer rows.Close()
 	b.WriteString("\n# Participantes\n")
 	for rows.Next() {
-		var nome, inst, lot, cargo, email, notas string
+		var nome, inst, email, notas string
 		var ativo bool
-		if err := rows.Scan(&nome, &ativo, &inst, &lot, &cargo, &email, &notas); err != nil {
+		if err := rows.Scan(&nome, &ativo, &inst, &email, &notas); err != nil {
 			return fmt.Errorf("BuildAcervo participantes: %w", err)
 		}
 		b.WriteString("\n## " + nome + inativo(ativo) + "\n")
-		writeList(b, "Dados", nonEmpty(inst, lot, cargo, email), "; ")
+		writeList(b, "Dados", nonEmpty(inst, email), "; ")
 		writeNotas(b, notas)
 	}
 	return rows.Err()

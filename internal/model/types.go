@@ -43,8 +43,6 @@ type Participant struct {
 	ID          int64   `json:"id"`
 	Nome        string  `json:"nome"`
 	Instituicao *string `json:"instituicao"`
-	Lotacao     *string `json:"lotacao,omitempty"`
-	Cargo       *string `json:"cargo,omitempty"`
 	Email       *string `json:"email,omitempty"`
 	Ativo       bool    `json:"ativo"`
 	AtivoManual *bool   `json:"ativo_manual,omitempty"`

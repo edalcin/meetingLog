@@ -15,9 +15,9 @@ func ListParticipants(db *sql.DB, q string, ativo *bool, limit int) ([]model.Par
 	var args []any
 
 	if q != "" {
-		conditions = append(conditions, "(nome LIKE ? OR instituicao LIKE ? OR lotacao LIKE ? OR notas LIKE ?)")
+		conditions = append(conditions, "(nome LIKE ? OR instituicao LIKE ? OR notas LIKE ?)")
 		like := "%" + q + "%"
-		args = append(args, like, like, like, like)
+		args = append(args, like, like, like)
 	}
 	if ativo != nil {
 		if *ativo {
@@ -41,7 +41,7 @@ func ListParticipants(db *sql.DB, q string, ativo *bool, limit int) ([]model.Par
 	}
 
 	rows, err := db.Query(fmt.Sprintf(`
-		SELECT id, nome, instituicao, lotacao, cargo, email, ativo, notas,
+		SELECT id, nome, instituicao, email, ativo, notas,
 		       (SELECT COUNT(*) FROM reuniao_participante WHERE participante_id = participante.id) AS reuniao_count
 		FROM participante %s ORDER BY nome ASC LIMIT ?`, where),
 		append(args, limit)...,
@@ -66,25 +66,19 @@ func ListParticipants(db *sql.DB, q string, ativo *bool, limit int) ([]model.Par
 }
 
 // scanParticipant reads the common column set used by both list and detail queries.
-// The query must select: id, nome, instituicao, lotacao, cargo, email, ativo, notas, reuniao_count.
+// The query must select: id, nome, instituicao, email, ativo, notas, reuniao_count.
 func scanParticipant(rows *sql.Rows) (model.Participant, error) {
 	var p model.Participant
-	var inst, lotacao, cargo, email, notas sql.NullString
+	var inst, email, notas sql.NullString
 	var ativo int
 	if err := rows.Scan(
-		&p.ID, &p.Nome, &inst, &lotacao, &cargo, &email, &ativo, &notas, &p.ReuniaoCount,
+		&p.ID, &p.Nome, &inst, &email, &ativo, &notas, &p.ReuniaoCount,
 	); err != nil {
 		return p, err
 	}
 	p.Ativo = ativo != 0
 	if inst.Valid {
 		p.Instituicao = &inst.String
-	}
-	if lotacao.Valid {
-		p.Lotacao = &lotacao.String
-	}
-	if cargo.Valid {
-		p.Cargo = &cargo.String
 	}
 	if email.Valid {
 		p.Email = &email.String
@@ -99,7 +93,7 @@ func scanParticipant(rows *sql.Rows) (model.Participant, error) {
 // Returns ErrNotFound when no row matches.
 func GetParticipant(db *sql.DB, id int64) (*model.Participant, error) {
 	rows, err := db.Query(`
-		SELECT id, nome, instituicao, lotacao, cargo, email, ativo, notas,
+		SELECT id, nome, instituicao, email, ativo, notas,
 		       (SELECT COUNT(*) FROM reuniao_participante WHERE participante_id = participante.id) AS reuniao_count
 		FROM participante WHERE id = ?`, id)
 	if err != nil {
@@ -172,14 +166,14 @@ func GetParticipant(db *sql.DB, id int64) (*model.Participant, error) {
 
 // CreateParticipant inserts a new participant row.
 // Returns a wrapped ErrConflict when the nome already exists.
-func CreateParticipant(db *sql.DB, nome string, instituicao, lotacao, cargo, email, notas *string, ativo bool) (*model.Participant, error) {
+func CreateParticipant(db *sql.DB, nome string, instituicao, email, notas *string, ativo bool) (*model.Participant, error) {
 	ativoInt := 0
 	if ativo {
 		ativoInt = 1
 	}
 	res, err := db.Exec(
-		`INSERT INTO participante (nome, instituicao, lotacao, cargo, email, ativo, ativo_manual, notas) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-		nome, instituicao, lotacao, cargo, email, ativoInt, ativoInt, notas,
+		`INSERT INTO participante (nome, instituicao, email, ativo, ativo_manual, notas) VALUES (?, ?, ?, ?, ?, ?)`,
+		nome, instituicao, email, ativoInt, ativoInt, notas,
 	)
 	if err != nil {
 		if strings.Contains(err.Error(), "UNIQUE constraint failed") {
@@ -193,14 +187,14 @@ func CreateParticipant(db *sql.DB, nome string, instituicao, lotacao, cargo, ema
 
 // UpdateParticipant replaces all mutable fields of a participant.
 // Returns a wrapped ErrConflict on nome collision, ErrNotFound when id is missing.
-func UpdateParticipant(db *sql.DB, id int64, nome string, instituicao, lotacao, cargo, email, notas *string, ativo bool) (*model.Participant, error) {
+func UpdateParticipant(db *sql.DB, id int64, nome string, instituicao, email, notas *string, ativo bool) (*model.Participant, error) {
 	ativoInt := 0
 	if ativo {
 		ativoInt = 1
 	}
 	res, err := db.Exec(
-		`UPDATE participante SET nome=?, instituicao=?, lotacao=?, cargo=?, email=?, ativo=?, ativo_manual=?, notas=? WHERE id=?`,
-		nome, instituicao, lotacao, cargo, email, ativoInt, ativoInt, notas, id,
+		`UPDATE participante SET nome=?, instituicao=?, email=?, ativo=?, ativo_manual=?, notas=? WHERE id=?`,
+		nome, instituicao, email, ativoInt, ativoInt, notas, id,
 	)
 	if err != nil {
 		if strings.Contains(err.Error(), "UNIQUE constraint failed") {

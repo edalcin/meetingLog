@@ -65,18 +65,6 @@
                 <dd class="text-gray-900">{infoData.instituicao}</dd>
               </div>
             {/if}
-            {#if infoData.lotacao}
-              <div class="flex gap-2">
-                <dt class="text-gray-500 w-24 shrink-0">Lotação</dt>
-                <dd class="text-gray-900">{infoData.lotacao}</dd>
-              </div>
-            {/if}
-            {#if infoData.cargo}
-              <div class="flex gap-2">
-                <dt class="text-gray-500 w-24 shrink-0">Cargo</dt>
-                <dd class="text-gray-900">{infoData.cargo}</dd>
-              </div>
-            {/if}
             {#if infoData.email}
               <div class="flex gap-2">
                 <dt class="text-gray-500 w-24 shrink-0">E-mail</dt>

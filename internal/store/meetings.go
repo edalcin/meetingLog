@@ -200,7 +200,7 @@ func GetMeeting(db *sql.DB, id int64) (*model.Meeting, error) {
 
 	// Participants.
 	pRows, err := db.Query(`
-		SELECT p.id, p.nome, p.instituicao, p.cargo, p.email
+		SELECT p.id, p.nome, p.instituicao, p.email
 		FROM reuniao_participante rp
 		JOIN participante p ON p.id = rp.participante_id
 		WHERE rp.reuniao_id = ?
@@ -211,15 +211,12 @@ func GetMeeting(db *sql.DB, id int64) (*model.Meeting, error) {
 	defer pRows.Close()
 	for pRows.Next() {
 		var p model.Participant
-		var inst, cargo, email sql.NullString
-		if err := pRows.Scan(&p.ID, &p.Nome, &inst, &cargo, &email); err != nil {
+		var inst, email sql.NullString
+		if err := pRows.Scan(&p.ID, &p.Nome, &inst, &email); err != nil {
 			return nil, fmt.Errorf("GetMeeting participant scan: %w", err)
 		}
 		if inst.Valid {
 			p.Instituicao = &inst.String
-		}
-		if cargo.Valid {
-			p.Cargo = &cargo.String
 		}
 		if email.Valid {
 			p.Email = &email.String

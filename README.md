@@ -11,7 +11,7 @@ Aplicação web para registrar e consultar reuniões, com interface moderna e re
 - **Reuniões** — listagem com rolagem infinita, ordenação por colunas, filtros por participante e projeto, notas ricas, pautas e links
 - **Auto-save em background** — reunião e notas salvas automaticamente após pausa na edição; intervalo configurável em Manutenção → Configurações (padrão: 5 s)
 - **Importar Markdown nas Notas** — botão na toolbar do editor (Reuniões, Participantes, Projetos) insere um `.md`/`.markdown` (até 1 MB) no cursor; suporta CommonMark + GFM (tabelas, task lists, riscado, autolinks); HTML embutido é descartado
-- **Participantes** — cadastro com instituição, cargo, lotação, e-mail, status ativo/inativo, notas; nomes clicáveis na lista de reuniões abrem a ficha
+- **Participantes** — cadastro com instituição, e-mail, status ativo/inativo, notas; nomes clicáveis na lista de reuniões abrem a ficha
 - **Projetos** — vínculo com instituições e participantes, links, notas, status ativo/inativo; nomes clicáveis na lista de reuniões abrem a ficha
 - **Instituições** — cadastro de sigla e nome
 - **Arquivos** — upload de imagens (PNG/JPEG) e PDFs por reunião; ícones distintos (PDF vermelho, imagem azul) com contagem na lista de reuniões; visualização em modal

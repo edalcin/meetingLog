@@ -9,7 +9,7 @@ import (
 // seedParticipant creates a participant and returns its id.
 func seedParticipant(t *testing.T, db *sql.DB, nome string) int64 {
 	t.Helper()
-	p, err := CreateParticipant(db, nome, nil, nil, nil, nil, nil, true)
+	p, err := CreateParticipant(db, nome, nil, nil, nil, true)
 	if err != nil {
 		t.Fatalf("CreateParticipant %q: %v", nome, err)
 	}

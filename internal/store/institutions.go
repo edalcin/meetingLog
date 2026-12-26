@@ -89,7 +89,7 @@ func GetInstitution(db *sql.DB, id int64) (*model.Institution, error) {
 
 	// Participants belonging to this institution (matched by sigla string).
 	pRows, err := db.Query(
-		`SELECT id, nome, lotacao, cargo, ativo FROM participante WHERE instituicao = ? ORDER BY nome ASC`,
+		`SELECT id, nome, ativo FROM participante WHERE instituicao = ? ORDER BY nome ASC`,
 		inst.Sigla,
 	)
 	if err != nil {
@@ -98,18 +98,11 @@ func GetInstitution(db *sql.DB, id int64) (*model.Institution, error) {
 	defer pRows.Close()
 	for pRows.Next() {
 		var p model.Participant
-		var lotacao, cargo sql.NullString
 		var ativo int
-		if err := pRows.Scan(&p.ID, &p.Nome, &lotacao, &cargo, &ativo); err != nil {
+		if err := pRows.Scan(&p.ID, &p.Nome, &ativo); err != nil {
 			return nil, fmt.Errorf("GetInstitution participante scan: %w", err)
 		}
 		p.Ativo = ativo != 0
-		if lotacao.Valid {
-			p.Lotacao = &lotacao.String
-		}
-		if cargo.Valid {
-			p.Cargo = &cargo.String
-		}
 		inst.Participantes = append(inst.Participantes, p)
 	}
 	if err := pRows.Err(); err != nil {

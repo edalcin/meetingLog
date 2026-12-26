@@ -379,9 +379,6 @@
                   {#each infoData.participantes as p}
                     <li class="flex items-center justify-between text-sm">
                       <span class="text-gray-800">{p.nome}</span>
-                      {#if p.cargo}
-                        <span class="text-xs text-gray-400 truncate max-w-[180px]">{p.cargo}</span>
-                      {/if}
                     </li>
                   {/each}
                 </ul>

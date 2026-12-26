@@ -27,8 +27,6 @@
   // ── Form modal state ─────────────────────────────────────────────────
   let fNome = $state('')
   let fInstituicao = $state('')
-  let fLotacao = $state('')
-  let fCargo = $state('')
   let fEmail = $state('')
   let fAtivo = $state(true)
   let fNotas = $state('')
@@ -49,8 +47,7 @@
       const q = search.toLowerCase()
       list = list.filter(p =>
         p.nome.toLowerCase().includes(q) ||
-        (p.instituicao ?? '').toLowerCase().includes(q) ||
-        (p.lotacao ?? '').toLowerCase().includes(q)
+        (p.instituicao ?? '').toLowerCase().includes(q)
       )
     }
     if (statusFilter === 'ativo') list = list.filter(p => p.ativo)
@@ -127,8 +124,6 @@
     editingParticipant = null
     fNome = ''
     fInstituicao = ''
-    fLotacao = ''
-    fCargo = ''
     fEmail = ''
     fAtivo = true
     fNotas = ''
@@ -141,8 +136,6 @@
     editingParticipant = p
     fNome = p.nome ?? ''
     fInstituicao = p.instituicao ?? ''
-    fLotacao = p.lotacao ?? ''
-    fCargo = p.cargo ?? ''
     fEmail = p.email ?? ''
     fAtivo = p.ativo ?? true
     fNotas = p.notas ?? ''
@@ -165,8 +158,6 @@
       const body = {
         nome: fNome.trim(),
         instituicao: fInstituicao.trim() || null,
-        lotacao: fLotacao.trim() || null,
-        cargo: fCargo.trim() || null,
         email: fEmail.trim() || null,
         ativo: fAtivo,
         notas: fNotas || null,
@@ -270,10 +261,7 @@
                 Nome {sortIcon('nome')}
               </th>
               <th class="text-left px-4 py-3 font-medium text-gray-600 cursor-pointer hover:bg-gray-100 select-none" onclick={() => toggleSort('instituicao')}>
-                Instituição / Lotação {sortIcon('instituicao')}
-              </th>
-              <th class="text-left px-4 py-3 font-medium text-gray-600 cursor-pointer hover:bg-gray-100 select-none" onclick={() => toggleSort('cargo')}>
-                Cargo {sortIcon('cargo')}
+                Instituição {sortIcon('instituicao')}
               </th>
               <th class="text-left px-4 py-3 font-medium text-gray-600">Status</th>
               <th class="text-left px-4 py-3 font-medium text-gray-600 cursor-pointer hover:bg-gray-100 select-none" onclick={() => toggleSort('reuniao_count')}>
@@ -288,12 +276,8 @@
               <tr class="hover:bg-gray-50 transition-colors">
                 <td class="px-4 py-3 font-medium text-gray-900">{p.nome}</td>
                 <td class="px-4 py-3 text-gray-700">
-                  <div>{p.instituicao ?? '—'}</div>
-                  {#if p.lotacao}
-                    <div class="text-xs text-gray-400">{p.lotacao}</div>
-                  {/if}
+                  {p.instituicao ?? '—'}
                 </td>
-                <td class="px-4 py-3 text-gray-700">{p.cargo ?? '—'}</td>
                 <td class="px-4 py-3">
                   {#if p.ativo}
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Ativo</span>
@@ -403,28 +387,6 @@
               {/if}
             </div>
           {/if}
-        </div>
-
-        <!-- Lotação -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Lotação</label>
-          <input
-            type="text"
-            bind:value={fLotacao}
-            class="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Setor / departamento"
-          />
-        </div>
-
-        <!-- Cargo -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Cargo</label>
-          <input
-            type="text"
-            bind:value={fCargo}
-            class="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Cargo ou função"
-          />
         </div>
 
         <!-- Email -->

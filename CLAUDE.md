@@ -162,7 +162,7 @@ Executado automaticamente em `store.Open` na primeira inicialização. Converte 
 - `POST /api/chat` (autenticado + CSRF): `{pergunta, historico}` → SSE (`data: {"text"}`, `event: error`, `event: done`). 503 sem `GEMINI_API_KEY`
 - A cada pergunta: `store.BuildAcervo` (~16 ms) → `systemInstruction = chatRules + acervo` (prefixo estável → cache implícito do Gemini); data de hoje vai na última mensagem
 - Histórico do cliente é não confiável: só `user`/`model`, últimas 10 mensagens, ≤4.000 caracteres cada (`chatHistory`)
-- Modelo: `settings.chat_model`, allowlist `store.ChatModels` (1º = padrão); editável em Manutenção
+- Modelo: `settings.chat_model`, allowlist `store.ChatModels` (1º = padrão; só família Gemini 4, padrão `gemini-helium`); editável em Manutenção
 - Testes: `handlers_chat_test.go` com `httptest.Server` no lugar do Gemini (`Server.geminiBase`)
 - Frontend renderiza a resposta com `marked` + renderer que escapa HTML (saída do modelo é não confiável)
 
